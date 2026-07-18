@@ -44,3 +44,6 @@ next-env.d.ts
 .env
 prisma/seed/*.json
 prisma/dev.db
+
+.vercel
+.env*
