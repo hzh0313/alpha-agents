@@ -4,7 +4,8 @@ import { PrismaLibSql } from "@prisma/adapter-libsql";
 const cmu = require("cmu-pronouncing-dictionary");
 
 const DATABASE_URL = process.env.DATABASE_URL || "file:./prisma/dev.db";
-const adapter = new PrismaLibSql({ url: DATABASE_URL });
+const DATABASE_AUTH_TOKEN = process.env.DATABASE_AUTH_TOKEN || undefined;
+const adapter = new PrismaLibSql({ url: DATABASE_URL, authToken: DATABASE_AUTH_TOKEN });
 const prisma = new PrismaClient({ adapter });
 
 // ARPABET → IPA mapping (simplified)

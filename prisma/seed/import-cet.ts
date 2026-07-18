@@ -6,7 +6,8 @@ import * as path from "path";
 import { RICH_WORD_DATA } from "./rich-word-data";
 
 const DATABASE_URL = process.env.DATABASE_URL || "file:./prisma/dev.db";
-const adapter = new PrismaLibSql({ url: DATABASE_URL });
+const DATABASE_AUTH_TOKEN = process.env.DATABASE_AUTH_TOKEN || undefined;
+const adapter = new PrismaLibSql({ url: DATABASE_URL, authToken: DATABASE_AUTH_TOKEN });
 const prisma = new PrismaClient({ adapter });
 
 interface SourceWord {
